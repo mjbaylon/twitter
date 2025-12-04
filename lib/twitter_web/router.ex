@@ -57,6 +57,8 @@ defmodule TwitterWeb.Router do
     end
 
     post "/users/update-password", UserSessionController, :update_password
+    live "/tweets", TweetLive.Index, :index
+    live "/tweets/:id", TweetLive.Show, :show
   end
 
   scope "/", TwitterWeb do
